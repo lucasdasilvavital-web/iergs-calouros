@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1A2540">
+<title>Meu card de calouro · IERGS</title>
+<meta name="description" content="Monte seu card de calouro e poste nas redes sociais.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#1A2540;color:#fff;min-height:100vh;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:480px;padding:24px 18px 40px}
+  h1{font-size:26px;line-height:1.2;margin-bottom:6px}
+  h1 span{color:#F5C518}
+  .sub{color:#c9d1e6;font-size:15px;margin-bottom:20px}
+  .step{background:rgba(255,255,255,.07);border-radius:16px;padding:16px;margin-bottom:14px}
+  .step b{display:block;color:#F5C518;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+  label.btn,button{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:700;text-align:center;cursor:pointer}
+  label.btn{background:#fff;color:#1A2540}
+  input[type=text]{width:100%;border:0;border-radius:10px;padding:13px;font-size:16px;margin-top:8px}
+  input[type=file]{display:none}
+  canvas{width:100%;border-radius:14px;display:block;margin:6px 0 14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  .gold{background:#F5C518;color:#1A2540;margin-bottom:10px}
+  .ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+  .tip{font-size:14px;color:#c9d1e6;text-align:center;margin-top:14px}
+  .hide{display:none}
+  footer{text-align:center;color:#8f9ab8;font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Agora é oficial: <span>você é calouro(a)!</span> 💛</h1>
+  <p class="sub">Monte seu card em 1 minuto e poste nas suas redes.</p>
+
+  <div class="step">
+    <b>1. Sua foto</b>
+    <label class="btn" for="foto">📸 Escolher ou tirar foto</label>
+    <input type="file" id="foto" accept="image/*">
+  </div>
+
+  <div class="step">
+    <b>2. Seus dados</b>
+    <input type="text" id="nome" placeholder="Seu nome" maxlength="28">
+    <input type="text" id="curso" placeholder="Seu curso" maxlength="34">
+  </div>
+
+  <canvas id="cv" width="1080" height="1350"></canvas>
+
+  <div id="acoes" class="hide">
+    <button class="gold" id="compartilhar">📲 Postar nas redes</button>
+    <button class="ghost" id="baixar">⬇️ Baixar imagem</button>
+    <p class="tip">Na legenda, marca a gente e usa #BoraPraFacul 💛</p>
+  </div>
+
+  <footer>IERGS · Uniasselvi · #BoraPraFacul</footer>
+</div>
+
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const W=1080,H=1350;let img=null;
+const $=id=>document.getElementById(id);
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function fitText(t,max,size,weight){let s=size;do{ctx.font=`${weight} ${s}px -apple-system,Segoe UI,Roboto,sans-serif`;s-=2}while(ctx.measureText(t).width>max&&s>20);}
+
+function draw(){
+  // fundo
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1A2540');g.addColorStop(1,'#0E1528');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // topo
+  ctx.fillStyle='#F5C518';ctx.textAlign='center';
+  ctx.font='800 54px -apple-system,Segoe UI,Roboto,sans-serif';
+  ctx.fillText('SOU CALOURO(A)!',W/2,115);
+  ctx.fillStyle='#fff';ctx.font='600 34px -apple-system,Segoe UI,Roboto,sans-serif';
+  ctx.fillText('Uniasselvi · IERGS 💛',W/2,170);
+  // foto
+  const fx=110,fy=220,fw=860,fh=820;
+  ctx.save();rr(fx,fy,fw,fh,40);ctx.clip();
+  if(img){
+    const s=Math.max(fw/img.width,fh/img.height),iw=img.width*s,ih=img.height*s;
+    ctx.drawImage(img,fx+(fw-iw)/2,fy+(fh-ih)/2,iw,ih);
+  }else{
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(fx,fy,fw,fh);
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='600 44px -apple-system,Segoe UI,Roboto,sans-serif';
+    ctx.fillText('📸 Sua foto aqui',W/2,fy+fh/2);
+  }
+  ctx.restore();
+  ctx.strokeStyle='#F5C518';ctx.lineWidth=10;rr(fx,fy,fw,fh,40);ctx.stroke();
+  // nome e curso
+  const nome=$('nome').value.trim()||'Seu nome',curso=$('curso').value.trim()||'Seu curso';
+  ctx.fillStyle='#fff';fitText(nome,900,64,'800');ctx.fillText(nome,W/2,1130);
+  ctx.fillStyle='#F5C518';fitText(curso,900,42,'600');ctx.fillText(curso,W/2,1190);
+  // rodapé
+  ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='600 32px -apple-system,Segoe UI,Roboto,sans-serif';
+  ctx.fillText('#BoraPraFacul',W/2,1285);
+}
+
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const i=new Image();i.onload=()=>{img=i;draw();$('acoes').classList.remove('hide');};i.src=r.result;};r.readAsDataURL(f);};
+$('nome').oninput=draw;$('curso').oninput=draw;
+
+function blob(){return new Promise(r=>cv.toBlob(r,'image/jpeg',.92));}
+$('baixar').onclick=async()=>{const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sou-calouro.jpg';a.click();};
+$('compartilhar').onclick=async()=>{
+  const b=await blob();const file=new File([b],'sou-calouro.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text:'Agora é oficial: sou calouro(a) da Uniasselvi! 💛 #BoraPraFacul'});}catch(e){}
+  }else{$('baixar').click();}
+};
+draw();
+</script>
+</body>
+</html>
