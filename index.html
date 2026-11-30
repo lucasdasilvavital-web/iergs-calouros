@@ -335,7 +335,7 @@ $('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRe
   r.onload=()=>{const i=new Image();i.onload=()=>{img=i;zoom=1;ox=oy=0;$('zoom').value=1;$('zoomBox').hidden=false;$('hint').textContent='Arrasta a foto pra ajustar 👆🏻';$('share').disabled=$('dl').disabled=false;draw();};i.src=r.result;};r.readAsDataURL(f);};
 // lista de cursos (select) + opção de digitar
 const sel=$('cursoSel');
-[...document.querySelectorAll('#cursos option')].forEach(o=>{const op=document.createElement('option');op.value=op.textContent=o.value;sel.appendChild(op);});
+[...new Set([...document.querySelectorAll('#cursos option')].map(o=>o.value.replace(/^Tecnologia em /,'')))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(n=>{const op=document.createElement('option');op.value=op.textContent=n;sel.appendChild(op);});
 {const op=document.createElement('option');op.value='__outro';op.textContent='✏️ Meu curso não está na lista';sel.appendChild(op);}
 sel.addEventListener('change',()=>{const outro=sel.value==='__outro';$('cursoOutro').hidden=!outro;const c=$('curso');c.value=outro?'':sel.value;if(outro)c.focus();c.dispatchEvent(new Event('input'));});
 ['nome','curso','polo'].forEach(id=>$(id).addEventListener('input',()=>{draw();updCap();}));
