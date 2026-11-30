@@ -36,7 +36,9 @@ input[type=file],[hidden]{display:none!important}
 .field span{display:block;font-size:12.5px;color:#bdb5ae;font-weight:600;margin-bottom:5px}
 .field em{font-style:normal;color:#FFD400}
 .field input{width:100%;border:2px solid var(--k3);background:var(--k2);color:#fff;border-radius:14px;padding:14px;font:600 16px Inter,sans-serif;outline:none}
-.field input:focus{border-color:var(--y)}
+.field input,.field select{width:100%;border:2px solid var(--k3);background:var(--k2);color:#fff;border-radius:14px;padding:14px;font:600 16px Inter,sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#FFD400 50%),linear-gradient(135deg,#FFD400 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.field input:focus,.field select:focus{border-color:var(--y)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sep{height:1px;background:var(--k3);margin:18px 0 14px}
 .preview{position:relative;margin:4px auto 0;width:min(100%,330px)}
@@ -82,7 +84,8 @@ footer{text-align:center;font-size:13px;font-weight:700;margin-top:26px;opacity:
     <div class="sep"></div>
     <div class="step"><i>2</i>Teus dados</div>
     <label class="field"><span>Nome</span><input id="nome" maxlength="24" placeholder="Como tu quer aparecer" autocomplete="given-name"></label>
-    <label class="field"><span>Curso <em>· escolhe na lista ou digita</em></span><input id="curso" maxlength="60" placeholder="Toca aqui e digita teu curso" list="cursos" autocomplete="off"></label>
+    <label class="field"><span>Curso</span><select id="cursoSel"><option value="">Toca aqui e escolhe teu curso</option></select></label>
+    <label class="field" id="cursoOutro" hidden><span>Digita o nome do teu curso</span><input id="curso" maxlength="60" placeholder="Ex.: Enfermagem" autocomplete="off"></label>
     <label class="field"><span>Unidade</span><input id="polo" maxlength="24" placeholder="Ex.: Porto Alegre"></label>
     <datalist id="cursos">
       <option value="Acompanhamento do Transtorno do Espectro Autista"></option>
@@ -330,6 +333,11 @@ function updCap(){$('cap').textContent=caption();}
 
 $('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{const i=new Image();i.onload=()=>{img=i;zoom=1;ox=oy=0;$('zoom').value=1;$('zoomBox').hidden=false;$('hint').textContent='Arrasta a foto pra ajustar 👆🏻';$('share').disabled=$('dl').disabled=false;draw();};i.src=r.result;};r.readAsDataURL(f);};
+// lista de cursos (select) + opção de digitar
+const sel=$('cursoSel');
+[...document.querySelectorAll('#cursos option')].forEach(o=>{const op=document.createElement('option');op.value=op.textContent=o.value;sel.appendChild(op);});
+{const op=document.createElement('option');op.value='__outro';op.textContent='✏️ Meu curso não está na lista';sel.appendChild(op);}
+sel.addEventListener('change',()=>{const outro=sel.value==='__outro';$('cursoOutro').hidden=!outro;const c=$('curso');c.value=outro?'':sel.value;if(outro)c.focus();c.dispatchEvent(new Event('input'));});
 ['nome','curso','polo'].forEach(id=>$(id).addEventListener('input',()=>{draw();updCap();}));
 $('zoom').oninput=e=>{zoom=+e.target.value;draw();};
 
