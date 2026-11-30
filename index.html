@@ -34,6 +34,7 @@ h1{font:800 clamp(40px,11vw,56px)/.95 "Bricolage Grotesque",sans-serif;letter-sp
 input[type=file],[hidden]{display:none!important}
 .field{display:block;margin-top:10px}
 .field span{display:block;font-size:12.5px;color:#bdb5ae;font-weight:600;margin-bottom:5px}
+.field em{font-style:normal;color:#FFD400}
 .field input{width:100%;border:2px solid var(--k3);background:var(--k2);color:#fff;border-radius:14px;padding:14px;font:600 16px Inter,sans-serif;outline:none}
 .field input:focus{border-color:var(--y)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -81,12 +82,159 @@ footer{text-align:center;font-size:13px;font-weight:700;margin-top:26px;opacity:
     <div class="sep"></div>
     <div class="step"><i>2</i>Teus dados</div>
     <label class="field"><span>Nome</span><input id="nome" maxlength="24" placeholder="Como tu quer aparecer" autocomplete="given-name"></label>
-    <div class="row">
-      <label class="field"><span>Curso</span><input id="curso" maxlength="30" placeholder="Ex.: Enfermagem" list="cursos"></label>
-      <label class="field"><span>Unidade</span><input id="polo" maxlength="24" placeholder="Ex.: Porto Alegre"></label>
-    </div>
+    <label class="field"><span>Curso <em>· escolhe na lista ou digita</em></span><input id="curso" maxlength="60" placeholder="Toca aqui e digita teu curso" list="cursos" autocomplete="off"></label>
+    <label class="field"><span>Unidade</span><input id="polo" maxlength="24" placeholder="Ex.: Porto Alegre"></label>
     <datalist id="cursos">
-      <option>Administração</option><option>Pedagogia</option><option>Enfermagem</option><option>Fisioterapia</option><option>Biomedicina</option><option>Psicologia</option><option>Direito</option><option>Ciências Contábeis</option><option>Gestão de Recursos Humanos</option><option>Educação Física</option><option>Engenharia Civil</option><option>Análise e Desenvolvimento de Sistemas</option><option>Marketing</option><option>Nutrição</option><option>Serviço Social</option><option>Logística</option>
+      <option value="Acompanhamento do Transtorno do Espectro Autista"></option>
+      <option value="Administração"></option>
+      <option value="Administração Pública"></option>
+      <option value="Agronomia"></option>
+      <option value="Análise e Desenvolvimento de Sistemas"></option>
+      <option value="Antropologia"></option>
+      <option value="Arquitetura e Urbanismo"></option>
+      <option value="Arquivologia"></option>
+      <option value="Artes Visuais"></option>
+      <option value="Banco de Dados"></option>
+      <option value="Biblioteconomia"></option>
+      <option value="Biomedicina"></option>
+      <option value="Ciência da Computação"></option>
+      <option value="Ciência da Criatividade"></option>
+      <option value="Ciência Política"></option>
+      <option value="Ciências Biológicas"></option>
+      <option value="Ciências Contábeis"></option>
+      <option value="Ciências Econômicas"></option>
+      <option value="Comércio Exterior"></option>
+      <option value="Comunicação Institucional"></option>
+      <option value="Criminologia"></option>
+      <option value="Cuidados Paliativos e Atenção Domiciliar"></option>
+      <option value="Dança"></option>
+      <option value="Design de Animação"></option>
+      <option value="Design de Interiores"></option>
+      <option value="Design de Moda"></option>
+      <option value="Design de Produto"></option>
+      <option value="Design Digital e User Experience"></option>
+      <option value="Design Gráfico"></option>
+      <option value="Despachante Documentalista"></option>
+      <option value="Direito"></option>
+      <option value="Educação Especial"></option>
+      <option value="Educação Física"></option>
+      <option value="Educação Física Bacharelado"></option>
+      <option value="Educação Física Licenciatura"></option>
+      <option value="Enfermagem"></option>
+      <option value="Engenharia Ambiental e Sanitária"></option>
+      <option value="Engenharia Civil"></option>
+      <option value="Engenharia de Dados"></option>
+      <option value="Engenharia de Fintech"></option>
+      <option value="Engenharia de Produção"></option>
+      <option value="Engenharia de Software"></option>
+      <option value="Engenharia Elétrica"></option>
+      <option value="Engenharia Mecânica"></option>
+      <option value="Escrita Criativa"></option>
+      <option value="Farmácia"></option>
+      <option value="Fisioterapia"></option>
+      <option value="Fonoaudiologia"></option>
+      <option value="Formação Pedagógica em Artes Visuais"></option>
+      <option value="Formação Pedagógica em Ciências Biológicas"></option>
+      <option value="Formação Pedagógica em Educação Especial"></option>
+      <option value="Formação Pedagógica em Educação Física"></option>
+      <option value="Formação Pedagógica em Filosofia"></option>
+      <option value="Formação Pedagógica em Física"></option>
+      <option value="Formação Pedagógica em Geografia"></option>
+      <option value="Formação Pedagógica em História"></option>
+      <option value="Formação Pedagógica em Informática"></option>
+      <option value="Formação Pedagógica em Letras Espanhol"></option>
+      <option value="Formação Pedagógica em Letras Inglês"></option>
+      <option value="Formação Pedagógica em Letras Libras"></option>
+      <option value="Formação Pedagógica em Letras Português"></option>
+      <option value="Formação Pedagógica em Matemática"></option>
+      <option value="Formação Pedagógica em Química"></option>
+      <option value="Formação Pedagógica em Sociologia"></option>
+      <option value="Fotografia"></option>
+      <option value="Gastronomia"></option>
+      <option value="Geografia"></option>
+      <option value="Gerontologia"></option>
+      <option value="Gestão Comercial"></option>
+      <option value="Gestão da Inovação"></option>
+      <option value="Gestão da Qualidade"></option>
+      <option value="Gestão da Tecnologia da Informação"></option>
+      <option value="Gestão de Cooperativas"></option>
+      <option value="Gestão de Farmácia"></option>
+      <option value="Gestão de Investimentos e Mercado Financeiro"></option>
+      <option value="Gestão de Produção Industrial"></option>
+      <option value="Gestão de Recursos Humanos"></option>
+      <option value="Gestão de Segurança Privada"></option>
+      <option value="Gestão de Turismo"></option>
+      <option value="Gestão do Agronegócio"></option>
+      <option value="Gestão Financeira"></option>
+      <option value="Gestão Hospitalar"></option>
+      <option value="Gestão Portuária"></option>
+      <option value="Gestão Pública"></option>
+      <option value="Governança e Sustentabilidade"></option>
+      <option value="História"></option>
+      <option value="Hotelaria"></option>
+      <option value="Informática"></option>
+      <option value="Inteligência Artificial"></option>
+      <option value="Inteligência Artificial e Machine Learning"></option>
+      <option value="Investigação e Perícia Judicial"></option>
+      <option value="Jogos Digitais"></option>
+      <option value="Jornalismo Digital"></option>
+      <option value="Letras Inglês"></option>
+      <option value="Letras Libras Bacharelado"></option>
+      <option value="Letras Libras Licenciatura"></option>
+      <option value="Letras Português"></option>
+      <option value="Logística"></option>
+      <option value="Marketing"></option>
+      <option value="Matemática"></option>
+      <option value="Medicina Veterinária"></option>
+      <option value="Museologia"></option>
+      <option value="Música"></option>
+      <option value="Nutrição"></option>
+      <option value="Odontologia"></option>
+      <option value="Pedagogia"></option>
+      <option value="Podologia"></option>
+      <option value="Processos Gerenciais"></option>
+      <option value="Produção Cultural"></option>
+      <option value="Psicologia"></option>
+      <option value="Psicopedagogia"></option>
+      <option value="Publicidade e Propaganda"></option>
+      <option value="Radiologia"></option>
+      <option value="Redes de Computadores"></option>
+      <option value="Relações Internacionais"></option>
+      <option value="Relações Públicas"></option>
+      <option value="Saúde e Estética Capilar"></option>
+      <option value="Secretariado"></option>
+      <option value="Segunda Licenciatura em Artes Visuais"></option>
+      <option value="Segunda Licenciatura em Ciências Biológicas"></option>
+      <option value="Segunda Licenciatura em Educação Especial"></option>
+      <option value="Segunda Licenciatura em Filosofia"></option>
+      <option value="Segunda Licenciatura em Física"></option>
+      <option value="Segunda Licenciatura em Geografia"></option>
+      <option value="Segunda Licenciatura em História"></option>
+      <option value="Segunda Licenciatura em Informática"></option>
+      <option value="Segunda Licenciatura em Letras Espanhol"></option>
+      <option value="Segunda Licenciatura em Letras Inglês"></option>
+      <option value="Segunda Licenciatura em Letras Libras"></option>
+      <option value="Segunda Licenciatura em Letras Português"></option>
+      <option value="Segunda Licenciatura em Matemática"></option>
+      <option value="Segunda Licenciatura em Química"></option>
+      <option value="Segunda Licenciatura em Sociologia"></option>
+      <option value="Segurança da Informação"></option>
+      <option value="Segurança Pública"></option>
+      <option value="Serviço Social"></option>
+      <option value="Serviços Penais"></option>
+      <option value="Sistemas de Informação"></option>
+      <option value="Sociologia"></option>
+      <option value="Tecnologia em Estética e Cosmética"></option>
+      <option value="Tecnologia em Gestão de Eventos"></option>
+      <option value="Tecnologia em Gestão de Negócios Imobiliários"></option>
+      <option value="Tecnologia em Gestão de Serviços Judiciais e Notariais"></option>
+      <option value="Tecnologia em Mídias Sociais Digitais"></option>
+      <option value="Tecnologia em Segurança Cibernética"></option>
+      <option value="Tecnologia em Segurança do Trabalho"></option>
+      <option value="Teologia"></option>
+      <option value="Terapia Ocupacional"></option>
+      <option value="Terapias Integrativas e Complementares"></option>
+      <option value="Tradução"></option>
     </datalist>
 
     <div class="sep"></div>
