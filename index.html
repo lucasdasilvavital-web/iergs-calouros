@@ -296,9 +296,9 @@ function draw(){
   ctx.fillStyle=K;ctx.textAlign='left';font(800,118,'b');
   ctx.fillText('É oficial:',90,370);ctx.fillText('vou pra facul!',90,488);
   // foto com moldura inclinada
-  ctx.save();ctx.translate(W/2,PH.y+PH.h/2);ctx.rotate(-0.035);ctx.translate(-W/2,-(PH.y+PH.h/2));
-  ctx.fillStyle='rgba(20,17,15,.25)';rr(PH.x+18,PH.y+26,PH.w,PH.h,PH.r);ctx.fill();
-  ctx.fillStyle=K;rr(PH.x-16,PH.y-16,PH.w+32,PH.h+32,PH.r+14);ctx.fill();
+  ctx.save();ctx.translate(W/2,PH.y+PH.h/2);ctx.translate(-W/2,-(PH.y+PH.h/2));
+  ctx.save();ctx.shadowColor='rgba(20,17,15,.3)';ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle='#2E2925';rr(PH.x,PH.y,PH.w,PH.h,PH.r);ctx.fill();ctx.restore();
+  
   ctx.save();rr(PH.x,PH.y,PH.w,PH.h,PH.r);ctx.clip();
   if(img){
     const s=Math.max(PH.w/img.width,PH.h/img.height)*zoom,iw=img.width*s,ih=img.height*s;
@@ -310,7 +310,7 @@ function draw(){
   }
   ctx.restore();
   // selo turma
-  ctx.translate(PH.x+PH.w-60,PH.y-4);ctx.rotate(0.1);
+  ctx.translate(PH.x+PH.w-60,PH.y);ctx.rotate(0.06);
   ctx.fillStyle=Y;rr(-260,-46,380,92,46);ctx.fill();ctx.lineWidth=8;ctx.strokeStyle=K;ctx.stroke();
   ctx.fillStyle=K;ctx.textAlign='center';font(800,40);ctx.fillText('TURMA 2027/1',-70,14);
   ctx.restore();
