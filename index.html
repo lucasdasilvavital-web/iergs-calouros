@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFD400">
 <title>Sou Calouro · IERGS Uniasselvi</title>
 <meta name="description" content="Monte teu card de calouro em 1 minuto e poste nos Stories marcando @iergs.">
-<meta property="og:title" content="É oficial: vou pra facul! 💛">
+<meta property="og:title" content="É oficial: estou na facul! 💛">
 <meta property="og:description" content="Monte teu card de calouro e poste nos Stories marcando @iergs.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -275,7 +275,7 @@ const cv=$('cv'),ctx=cv.getContext('2d'),W=1080,H=1920;
 const Y='#FFD400',K='#14110F';
 const logo=new Image();logo.src=document.querySelector('.top img').src;
 let img=null,zoom=1,ox=0,oy=0;
-const PH={x:150,y:560,w:780,h:860,r:56};
+const PH={x:250,y:640,w:580,h:660,r:44};
 
 // contagem regressiva para 15/02/2027
 const dias=Math.ceil((new Date(2027,1,15)-new Date())/864e5);
@@ -294,7 +294,7 @@ function draw(){
   if(logo.complete&&logo.naturalWidth){const lw=470,lh=lw*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,(W-lw)/2,90,lw,lh);}
   // título
   ctx.fillStyle=K;ctx.textAlign='left';font(800,118,'b');
-  ctx.fillText('É oficial:',90,370);ctx.fillText('vou pra facul!',90,488);
+  ctx.fillText('É oficial:',90,370);ctx.fillText('estou na facul!',90,488);
   // foto com moldura inclinada
   ctx.save();ctx.translate(W/2,PH.y+PH.h/2);ctx.translate(-W/2,-(PH.y+PH.h/2));
   ctx.save();ctx.shadowColor='rgba(20,17,15,.3)';ctx.shadowBlur=40;ctx.shadowOffsetY=16;ctx.fillStyle='#2E2925';rr(PH.x,PH.y,PH.w,PH.h,PH.r);ctx.fill();ctx.restore();
@@ -316,10 +316,10 @@ function draw(){
   ctx.restore();
   // nome / curso / unidade
   const nome=$('nome').value.trim()||'Teu nome',curso=$('curso').value.trim()||'Teu curso',polo=$('polo').value.trim();
-  ctx.textAlign='center';ctx.fillStyle=K;fit(nome,900,104,800,'b');ctx.fillText(nome,W/2,1570);
+  ctx.textAlign='center';ctx.fillStyle=K;fit(nome,900,104,800,'b');ctx.fillText(nome,W/2,1425);
   const sub=polo?`${curso} · ${polo}`:curso;fit(sub,900,48,700);
-  const sw=ctx.measureText(sub).width+70;ctx.fillStyle=K;rr((W-sw)/2,1608,sw,82,41);ctx.fill();
-  ctx.fillStyle=Y;ctx.fillText(sub,W/2,1664);
+  const sw=ctx.measureText(sub).width+70;ctx.fillStyle=K;rr((W-sw)/2,1463,sw,82,41);ctx.fill();
+  ctx.fillStyle=Y;ctx.fillText(sub,W/2,1519);
   // rodapé
   ctx.fillStyle=K;font(800,42,'b');ctx.textAlign='left';ctx.fillText('#BoraPraFacul',90,1830);
   ctx.textAlign='right';ctx.fillText('@iergs 💛',W-90,1830);
@@ -327,7 +327,7 @@ function draw(){
 
 function caption(){
   const curso=$('curso').value.trim();
-  return `É oficial: vou pra facul! 💛\n${curso?`Agora sou calouro(a) de ${curso} na Uniasselvi`:'Agora sou calouro(a) da Uniasselvi'} 🎓\n\n@iergs #BoraPraFacul #Uniasselvi #Calouro2027`;
+  return `É oficial: estou na facul! 💛\n${curso?`Agora sou calouro(a) de ${curso} na Uniasselvi`:'Agora sou calouro(a) da Uniasselvi'} 🎓\n\n@iergs #BoraPraFacul #Uniasselvi #Calouro2027`;
 }
 function updCap(){$('cap').textContent=caption();}
 
